@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#183c32" />
+  <meta name="description" content="Affordable banner, poster, product mockup and website design services from santoshwebstudio in Raurkela, Odisha." />
+  <title>santoshwebstudio — Creative Design & Web Services</title>
+  <style>
+    :root {
+      --ink: #1d2a25;
+      --muted: #64716a;
+      --forest: #183c32;
+      --forest-2: #245747;
+      --cream: #f6f4ec;
+      --paper: #fffefa;
+      --line: #dedfd5;
+      --gold: #edc94f;
+      --gold-soft: #fbf2d0;
+      --sage: #e8eee8;
+      --coral: #df775f;
+      --shadow: 0 16px 42px rgba(24, 60, 50, .10);
+      --radius: 18px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: rgba(246, 244, 236, .94);
+      border-bottom: 1px solid rgba(24, 60, 50, .10);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-width: 190px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--forest); color: var(--gold); font-weight: 850; font-size: 21px; letter-spacing: -1.5px;
+    }
+    .brand-mark span { color: #fff; }
+    .brand-copy strong { display: block; font-size: 18px; line-height: 1.1; letter-spacing: -.04em; color: var(--forest); }
+    .brand-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { color: #35443c; font-size: 14px; text-decoration: none; font-weight: 650; }
+    .nav-links a.button, .nav-links a.button:hover { color: #fff; }
+    .nav-links a:not(.button):hover { color: var(--forest-2); }
+    .button {
+      min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 0 19px; border: 1px solid transparent; border-radius: 12px; background: var(--forest); color: #fff;
+      text-decoration: none; font-weight: 750; font-size: 14px; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--forest-2); box-shadow: 0 8px 18px rgba(24,60,50,.16); }
+    .button:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #daaa27; outline-offset: 3px; }
+    .button-light { background: transparent; border-color: rgba(24,60,50,.22); color: var(--forest); }
+    .button-light:hover { background: #fff; color: var(--forest); }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--forest); cursor: pointer; }
+    .hero { padding: 66px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); align-items: center; gap: clamp(36px, 7vw, 90px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--forest-2); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 710px; margin: 18px 0 20px; color: var(--forest); font-size: clamp(42px, 6.2vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 820; }
+    h1 .highlight { position: relative; z-index: 0; white-space: nowrap; }
+    h1 .highlight::after { content: ""; position: absolute; z-index: -1; height: .25em; left: -.02em; right: -.04em; bottom: .04em; background: var(--gold); border-radius: 4px; transform: rotate(-1.2deg); }
+    .hero-copy { max-width: 570px; color: #59675f; font-size: 18px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 28px; color: #526057; font-size: 13px; font-weight: 650; }
+    .hero-note span { display: inline-flex; gap: 8px; align-items: center; }
+    .check { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #dce9de; color: var(--forest); font-size: 12px; font-weight: 900; }
+    .quote-panel { position: sticky; top: 24px; padding: 25px; border-radius: 22px; color: #fff; background: var(--forest); box-shadow: var(--shadow); }
+    .quote-panel > * { position: relative; }
+    .quote-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .quote-kicker { color: #d9e3db; font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #f8e39b; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .live-pill::before { content: ""; width: 6px; height: 6px; background: #91d69f; border-radius: 50%; box-shadow: 0 0 0 4px rgba(145,214,159,.12); }
+    .quote-panel h2 { margin: 20px 0 5px; font-size: 25px; letter-spacing: -.04em; }
+    .quote-intro { color: #d5e0d8; font-size: 13px; margin-bottom: 20px; }
+    .selected-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0 0 16px; }
+    .selected-item { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; align-items: center; padding: 11px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: rgba(255,255,255,.06); animation: pop-in .22s ease both; }
+    .selected-name { font-size: 13px; font-weight: 700; }
+    .selected-price { color: #f8e39b; font-size: 13px; font-weight: 800; }
+    .remove-item { justify-self: start; grid-column: 1 / -1; padding: 0; border: 0; background: none; color: #d5e0d8; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .empty-state { padding: 17px 15px; margin-bottom: 17px; border: 1px dashed rgba(255,255,255,.28); border-radius: 12px; color: #d5e0d8; font-size: 13px; }
+    .total-row { display: flex; justify-content: space-between; align-items: end; padding: 17px 0 15px; border-top: 1px solid rgba(255,255,255,.18); }
+    .total-row small { display: block; color: #d5e0d8; font-size: 12px; }
+    .total-amount { color: var(--gold); font-size: 34px; line-height: 1; letter-spacing: -.05em; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .quote-panel .button { width: 100%; background: var(--gold); color: #243b31; }
+    .quote-panel .button:hover { background: #f5d86f; }
+    .quote-panel .button[aria-disabled="true"] { opacity: .48; pointer-events: none; box-shadow: none; transform: none; }
+    .fine-print { margin: 12px 0 0; color: #c3d2c8; font-size: 11px; line-height: 1.5; }
+    .section { padding: 60px 0 80px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+    .section-head h2 { max-width: 560px; margin: 12px 0 0; color: var(--forest); font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.055em; }
+    .section-head p { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card { min-height: 255px; display: flex; flex-direction: column; padding: 21px; border: 1px solid #e1e2d8; border-radius: var(--radius); background: var(--paper); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
+    .service-card:hover { transform: translateY(-4px); border-color: #b7c8bc; box-shadow: 0 12px 26px rgba(24,60,50,.08); }
+    .service-card.is-selected { border-color: var(--forest-2); background: #f4f8f2; box-shadow: inset 0 0 0 1px var(--forest-2); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .category { display: inline-flex; padding: 5px 9px; border-radius: 999px; background: var(--sage); color: var(--forest-2); font-size: 10px; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+    .service-number { color: #949e96; font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .service-card h3 { margin: 21px 0 8px; color: var(--forest); font-size: 20px; letter-spacing: -.035em; line-height: 1.2; }
+    .service-card p { margin: 0 0 21px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .card-bottom { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; }
+    .price-label { display: block; margin-bottom: 2px; color: #758078; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .price { color: var(--forest); font-size: 23px; line-height: 1.1; font-weight: 850; letter-spacing: -.045em; }
+    .add-button { min-height: 42px; display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid #cad4cb; border-radius: 11px; background: #fff; color: var(--forest); font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .add-button:hover { transform: translateY(-1px); border-color: var(--forest-2); }
+    .service-card.is-selected .add-button { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .process-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 26px; overflow: hidden; border: 1px solid #dfe1d8; border-radius: 16px; background: #dfe1d8; }
+    .process-step { display: flex; gap: 12px; align-items: start; padding: 17px; background: #fbfaf5; }
+    .step-num { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--gold-soft); color: #5e4d17; font-size: 12px; font-weight: 850; }
+    .process-step strong { display: block; margin: 1px 0 3px; color: var(--forest); font-size: 13px; }
+    .process-step span:last-child { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .contact-section { padding: 65px 0 38px; background: var(--forest); color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+    .contact-section .eyebrow { color: #f1d76e; }
+    .contact-section h2 { max-width: 540px; margin: 15px 0 14px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.02; letter-spacing: -.06em; }
+    .contact-lead { max-width: 520px; margin-bottom: 24px; color: #d4e0d8; font-size: 16px; }
+    .contact-list { display: grid; gap: 13px; }
+    .contact-row { display: grid; grid-template-columns: 42px 1fr; gap: 13px; align-items: center; padding: 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(255,255,255,.045); text-decoration: none; transition: background .18s ease, transform .18s ease; }
+    .contact-row:hover { transform: translateX(3px); background: rgba(255,255,255,.09); }
+    .contact-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(237,201,79,.16); color: var(--gold); font-size: 16px; font-weight: 850; }
+    .contact-icon.map-icon { font-size: 10px; letter-spacing: .06em; }
+    .contact-row small { display: block; margin-bottom: 2px; color: #b9c9bf; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-row strong { display: block; overflow-wrap: anywhere; color: #fff; font-size: 14px; font-weight: 700; }
+    .contact-side { padding: 25px; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.06); }
+    .contact-side h3 { margin: 0 0 10px; color: var(--gold); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-side p { margin-bottom: 18px; color: #e0e8e2; font-size: 14px; }
+    .contact-side .button { width: 100%; background: var(--gold); color: var(--forest); }
+    .contact-side .button:hover { background: #f5d86f; }
+    .footer { padding: 18px 0 26px; background: var(--forest); color: #b9c9bf; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; }
+    .footer a { color: #dfe9e1; text-decoration: none; }
+    .mobile-estimate { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+    .hero-copy-block { animation: fade-up .55s ease both; }
+    .quote-panel { animation: fade-up .65s .08s ease both; }
+    .service-card { animation: fade-up .45s ease both; }
+    .service-card:nth-child(2) { animation-delay: .04s; }
+    .service-card:nth-child(3) { animation-delay: .08s; }
+    .service-card:nth-child(4) { animation-delay: .12s; }
+    .service-card:nth-child(5) { animation-delay: .16s; }
+    .service-card:nth-child(6) { animation-delay: .20s; }
+    .service-card:nth-child(7) { animation-delay: .24s; }
+    .service-card:nth-child(8) { animation-delay: .28s; }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); gap: 28px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 32px, var(--max)); }
+      .header-inner { min-height: 70px; }
+      .brand { min-width: auto; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .menu-toggle svg { width: 22px; height: 22px; }
+      .nav-links { display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 15px 16px 19px; flex-direction: column; align-items: stretch; gap: 4px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(24,60,50,.08); }
+      .nav-links.is-open { display: flex; }
+      .nav-links a:not(.button) { padding: 12px 8px; }
+      .nav-links .button { margin-top: 6px; }
+      .hero { padding: 48px 0 36px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      h1 { max-width: 560px; font-size: clamp(42px, 12vw, 62px); }
+      h1 .highlight { white-space: normal; }
+      .hero-copy { font-size: 16px; }
+      .quote-panel { position: static; padding: 21px; }
+      .section { padding: 48px 0 58px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 13px; }
+      .service-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: 224px; }
+      .process-band { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 26px; }
+      .contact-section { padding-top: 50px; }
+      .footer-inner { flex-direction: column; }
+      body.has-selection { padding-bottom: 82px; }
+      .mobile-estimate { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 11px 10px 16px; border: 1px solid rgba(255,255,255,.15); border-radius: 15px; background: var(--forest); color: #fff; box-shadow: 0 10px 30px rgba(14,39,32,.24); animation: fade-up .25s ease both; }
+      .mobile-estimate[hidden] { display: none; }
+      .mobile-estimate small { display: block; color: #c9d7ce; font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      .mobile-estimate strong { display: block; color: var(--gold); font-size: 19px; line-height: 1.1; }
+      .mobile-estimate a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0 15px; border-radius: 11px; background: var(--gold); color: var(--forest); font-size: 12px; font-weight: 850; text-decoration: none; }
+    }
+    @media (max-width: 390px) {
+      .shell { width: calc(100% - 28px); }
+      .brand-copy small { font-size: 10px; }
+      .hero-actions .button { flex: 1 1 100%; }
+      .card-bottom { align-items: center; }
+      .add-button { padding-inline: 10px; }
+      .contact-side { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="santoshwebstudio home">
+        <span class="brand-mark" aria-hidden="true">s<span>•</span></span>
+        <span class="brand-copy"><strong>santoshwebstudio</strong><small>Design &amp; digital studio</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#services">Choose a service <span aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy-block">
+          <span class="eyebrow">Creative design &amp; web services</span>
+          <h1 id="hero-title">Make your next idea <span class="highlight">stand out.</span></h1>
+          <p class="hero-copy">From eye-catching banners to product mockups and business websites, choose what you need and see a clear starting estimate before you get in touch.</p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+            <a class="button button-light" href="https://wa.me/919263127533?text=Hi%20santoshwebstudio%2C%20I%27d%20like%20to%20discuss%20a%20creative%20project." target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note" aria-label="How the estimate works">
+            <span><i class="check" aria-hidden="true">✓</i> Pick one or more services</span>
+            <span><i class="check" aria-hidden="true">✓</i> See your estimate update</span>
+            <span><i class="check" aria-hidden="true">✓</i> No payment on this page</span>
+          </div>
+        </div>
+
+        <aside class="quote-panel" id="quote" aria-labelledby="quote-title">
+          <div class="quote-top"><span class="quote-kicker">Your project estimate</span><span class="live-pill">Live total</span></div>
+          <h2 id="quote-title">Build your project list</h2>
+          <p class="quote-intro">Choose services below. You can update your selection any time.</p>
+          <p class="empty-state" id="emptyState">Your estimate is empty. Add a service to see the starting total here.</p>
+          <ul class="selected-list" id="selectedList" aria-label="Selected services" hidden></ul>
+          <div class="total-row"><div><small>Estimated starting total</small><small id="selectedCount">0 services selected</small></div><strong class="total-amount" id="totalAmount" aria-live="polite">₹0</strong></div>
+          <a class="button" id="whatsappQuote" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Request this estimate <span aria-hidden="true">↗</span></a>
+          <p class="fine-print">Prices are starting estimates in INR. Final scope and quote are confirmed with you before work begins.</p>
+          <p class="sr-only" id="liveStatus" aria-live="polite" aria-atomic="true"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section shell" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Choose what you need</span><h2 id="services-title">Small projects or a full online presence.</h2></div>
+        <p>Pick any combination to build an estimate. Every price shown is an introductory starting price.</p>
+      </div>
+
+      <div class="service-grid" id="serviceGrid">
+        <article class="service-card" data-id="banner" data-name="Banner design" data-price="499">
+          <div class="card-top"><span class="category">Design</span><span class="service-number">01 / 08</span></div>
+          <h3>Banner design</h3><p>A clean promotional visual for an offer, launch, or announcement.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹499</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="poster" data-name="Poster design" data-price="699">
+          <div class="card-top"><span class="category">Design</span><span class="service-number">02 / 08</span></div>
+          <h3>Poster design</h3><p>A polished poster layout for digital sharing or print use.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹699</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="social-pack" data-name="Social media design pack (3 posts)" data-price="1299">
+          <div class="card-top"><span class="category">Design</span><span class="service-number">03 / 08</span></div>
+          <h3>Social media pack</h3><p>Three coordinated post designs to keep a campaign looking consistent.</p>
+          <div class="card-bottom"><div><span class="price-label">3 designs from</span><strong class="price">₹1,299</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="product-template" data-name="Product listing template" data-price="699">
+          <div class="card-top"><span class="category">Product visuals</span><span class="service-number">04 / 08</span></div>
+          <h3>Product template</h3><p>An editable layout to present product details, features, and pricing.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹699</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="mockup" data-name="Product mockup" data-price="899">
+          <div class="card-top"><span class="category">Product visuals</span><span class="service-number">05 / 08</span></div>
+          <h3>Product mockup</h3><p>A presentation-ready product visual for your catalog or online store.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹899</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="landing-page" data-name="One-page website" data-price="4999">
+          <div class="card-top"><span class="category">Website</span><span class="service-number">06 / 08</span></div>
+          <h3>One-page website</h3><p>A focused, responsive page to introduce your business and make it easy to enquire.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹4,999</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="business-site" data-name="Business website (up to 5 pages)" data-price="9999">
+          <div class="card-top"><span class="category">Website</span><span class="service-number">07 / 08</span></div>
+          <h3>Business website</h3><p>A responsive multi-page site to share your services, story, and contact details.</p>
+          <div class="card-bottom"><div><span class="price-label">Up to 5 pages from</span><strong class="price">₹9,999</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+        <article class="service-card" data-id="online-shop" data-name="Starter online shop" data-price="14999">
+          <div class="card-top"><span class="category">Website</span><span class="service-number">08 / 08</span></div>
+          <h3>Starter online shop</h3><p>A simple storefront for a small product catalog, with project details confirmed first.</p>
+          <div class="card-bottom"><div><span class="price-label">Starting at</span><strong class="price">₹14,999</strong></div><button class="add-button" type="button" aria-pressed="false">＋ Add to estimate</button></div>
+        </article>
+      </div>
+
+      <div class="process-band" id="how-it-works" aria-label="How to get started">
+        <div class="process-step"><span class="step-num">01</span><span><strong>Select your services</strong><span>Add one or several options to your estimate.</span></span></div>
+        <div class="process-step"><span class="step-num">02</span><span><strong>Review the starting total</strong><span>Your selection and price update instantly.</span></span></div>
+        <div class="process-step"><span class="step-num">03</span><span><strong>Send your brief</strong><span>Discuss the scope by WhatsApp or email.</span></span></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div>
+          <span class="eyebrow">Let’s make something useful</span>
+          <h2 id="contact-title">Have a project in mind?</h2>
+          <p class="contact-lead">Tell us what you’re building. We’ll discuss the details and confirm a final quote before work begins.</p>
+          <div class="contact-list">
+            <a class="contact-row" href="tel:+919263127533"><span class="contact-icon" aria-hidden="true">☎</span><span><small>Call or message</small><strong>9263127533</strong></span></a>
+            <a class="contact-row" href="mailto:Webstore@sanjays.link"><span class="contact-icon" aria-hidden="true">@</span><span><small>Business email</small><strong>Webstore@sanjays.link</strong></span></a>
+            <a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=7V4X%2B78P%2C%20Shakti%20Nagar%2C%20Raurkela%2C%20Odisha%20769042%2C%20India" target="_blank" rel="noopener"><span class="contact-icon map-icon" aria-hidden="true">MAP</span><span><small>Location</small><strong>7V4X+78P, Shakti Nagar, Raurkela, Odisha 769042, India</strong></span></a>
+          </div>
+        </div>
+        <aside class="contact-side">
+          <h3>Quick enquiry</h3>
+          <p>Have a service selected? Send your estimate to WhatsApp and add a few details about the project.</p>
+          <a class="button" href="https://wa.me/919263127533?text=Hi%20santoshwebstudio%2C%20I%27d%20like%20to%20discuss%20a%20creative%20design%20or%20website%20project." target="_blank" rel="noopener">Message santoshwebstudio on WhatsApp <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><span>© <span id="year"></span> santoshwebstudio · Creative design &amp; web services</span><a href="#top">Back to top ↑</a></div></footer>
+
+  <div class="mobile-estimate" id="mobileEstimate" hidden>
+    <span><small>Starting estimate</small><strong id="mobileTotal">₹0</strong></span>
+    <a href="#quote">Review selection</a>
+  </div>
+
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.service-card')];
+      const selected = new Map();
+      const list = document.getElementById('selectedList');
+      const empty = document.getElementById('emptyState');
+      const totalEl = document.getElementById('totalAmount');
+      const countEl = document.getElementById('selectedCount');
+      const quoteLink = document.getElementById('whatsappQuote');
+      const liveStatus = document.getElementById('liveStatus');
+      const mobileEstimate = document.getElementById('mobileEstimate');
+      const mobileTotal = document.getElementById('mobileTotal');
+      const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+      const phone = '919263127533';
+
+      function updateEstimate(message = '') {
+        const items = [...selected.values()];
+        const total = items.reduce((sum, item) => sum + item.price, 0);
+        totalEl.textContent = currency.format(total);
+        mobileTotal.textContent = currency.format(total);
+        countEl.textContent = `${items.length} ${items.length === 1 ? 'service' : 'services'} selected`;
+        empty.hidden = items.length > 0;
+        list.hidden = items.length === 0;
+        list.replaceChildren();
+
+        for (const item of items) {
+          const row = document.createElement('li');
+          row.className = 'selected-item';
+          const name = document.createElement('span');
+          name.className = 'selected-name';
+          name.textContent = item.name;
+          const price = document.createElement('span');
+          price.className = 'selected-price';
+          price.textContent = currency.format(item.price);
+          const remove = document.createElement('button');
+          remove.className = 'remove-item';
+          remove.type = 'button';
+          remove.textContent = 'Remove';
+          remove.setAttribute('aria-label', `Remove ${item.name}`);
+          remove.addEventListener('click', () => toggleService(item.id));
+          row.append(name, price, remove);
+          list.append(row);
+        }
+
+        const quoteText = items.length
+          ? `Hi santoshwebstudio, I’d like to discuss these services:\n${items.map(item => `• ${item.name} — ${currency.format(item.price)} starting`).join('\n')}\nEstimated starting total: ${currency.format(total)}\nPlease confirm the scope and final quote.`
+          : '';
+        quoteLink.href = items.length ? `https://wa.me/${phone}?text=${encodeURIComponent(quoteText)}` : '#';
+        quoteLink.setAttribute('aria-disabled', items.length ? 'false' : 'true');
+        quoteLink.tabIndex = items.length ? 0 : -1;
+        mobileEstimate.hidden = items.length === 0;
+        document.body.classList.toggle('has-selection', items.length > 0);
+        if (message) liveStatus.textContent = `${message} Current starting total ${currency.format(total)}.`;
+      }
+
+      function toggleService(id) {
+        const card = cards.find(item => item.dataset.id === id);
+        if (!card) return;
+        const button = card.querySelector('.add-button');
+        if (selected.has(id)) {
+          selected.delete(id);
+          card.classList.remove('is-selected');
+          button.setAttribute('aria-pressed', 'false');
+          button.textContent = '＋ Add to estimate';
+          button.setAttribute('aria-label', `Add ${card.dataset.name} to estimate`);
+          updateEstimate(`${card.dataset.name} removed.`);
+        } else {
+          const item = { id, name: card.dataset.name, price: Number(card.dataset.price) };
+          selected.set(id, item);
+          card.classList.add('is-selected');
+          button.setAttribute('aria-pressed', 'true');
+          button.textContent = '✓ Added · Remove';
+          button.setAttribute('aria-label', `Remove ${card.dataset.name} from estimate`);
+          updateEstimate(`${card.dataset.name} added.`);
+        }
+      }
+
+      cards.forEach(card => {
+        const button = card.querySelector('.add-button');
+        button.setAttribute('aria-label', `Add ${card.dataset.name} to estimate`);
+        button.addEventListener('click', () => toggleService(card.dataset.id));
+      });
+
+      quoteLink.addEventListener('click', event => {
+        if (selected.size === 0) event.preventDefault();
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('primaryNav');
+      menuToggle.addEventListener('click', () => {
+        const open = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!open));
+        menuToggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+        nav.classList.toggle('is-open', !open);
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      }));
+      document.getElementById('year').textContent = new Date().getFullYear();
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>
